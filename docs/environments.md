@@ -34,6 +34,16 @@ Deploy: `flyctl deploy --app fight-bot-test`
 Secrets: `flyctl secrets set --app fight-bot-test KEY="value" ...` (values come from `.env.test`)
 Register slash commands to the test guild: `npx env-cmd -f .env.test node ./dist/deploy-commands.js`
 
+**Keep stopped when not testing.** Fly [waives bills under
+$5](https://docs.fly.io/about/free-waiver); running both bots 24/7 costs
+~$5.50, billed in full. Deploys may start it again, so re-check after each one.
+
+```
+flyctl status --app fight-bot-test
+flyctl machine start <primary-machine-id> --app fight-bot-test
+flyctl machine stop <primary-machine-id> --app fight-bot-test
+```
+
 ## Shared `GUILD_ID`
 
 Both `.env` and `.env.test` currently point `GUILD_ID` at the same

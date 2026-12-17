@@ -5,8 +5,9 @@
 - `flyctl` installed (`curl -L https://fly.io/install.sh | sh`, then add
   `~/.fly/bin` to `PATH`).
 - Logged in: `flyctl auth login` (interactive, opens a browser). Fly also
-  requires payment info on the account before it will create an app, even
-  on the free allowance.
+  requires payment info on the account before it will create an app. Bills
+  under $5/month are [waived](https://docs.fly.io/about/free-waiver); see
+  [environments.md](environments.md#test) for staying under.
 
 ## One-time app setup
 
